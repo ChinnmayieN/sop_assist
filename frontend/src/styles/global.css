@@ -1,0 +1,59 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #0A0C10;
+  --surface:      #111318;
+  --card:         #161B22;
+  --border:       #21262D;
+  --accent:       #00D4FF;
+  --accent-dim:   #0099BB;
+  --green:        #00FF94;
+  --amber:        #FFB800;
+  --red:          #FF4545;
+  --purple:       #B17FFF;
+  --text-primary: #E6EDF3;
+  --text-secondary:#8B949E;
+  --text-muted:   #484F58;
+  --gradient:     linear-gradient(135deg, #00D4FF 0%, #00FF94 100%);
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --radius-sm:    6px;
+  --radius-md:    10px;
+  --radius-lg:    14px;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Animations ── */
+@keyframes fadeIn    { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideIn   { from { transform:translateX(-12px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+@keyframes pulse     { 0%,100%{opacity:1} 50%{opacity:.4} }
+@keyframes spin      { to { transform: rotate(360deg); } }
+@keyframes shimmer   { from{background-position:-200% 0} to{background-position:200% 0} }
+@keyframes glow      { 0%,100%{box-shadow:0 0 8px rgba(0,212,255,.3)} 50%{box-shadow:0 0 20px rgba(0,212,255,.6)} }
+
+.fade-in  { animation: fadeIn .35s ease both; }
+.slide-in { animation: slideIn .3s ease both; }
+
+/* ── Utility classes ── */
+.text-accent   { color: var(--accent); }
+.text-muted    { color: var(--text-muted); }
+.text-secondary{ color: var(--text-secondary); }
+.mono          { font-family: var(--font-mono); }
+.display       { font-family: var(--font-display); }
